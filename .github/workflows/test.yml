@@ -1,0 +1,14 @@
+name: test
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  install:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: |
+          iex "& {$(irm get.scoop.sh)} -RunAsAdmin"
+          $env:PATH = "$env:USERPROFILE\scoop\shims;$env:PATH"
+          scoop install .\bucket\sonik.json
+          sonik version
+          sonik doctor

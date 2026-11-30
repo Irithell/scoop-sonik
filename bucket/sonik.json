@@ -1,0 +1,30 @@
+{
+    "version": "0.2.3",
+    "description": "Chromaprint acoustic fingerprinting and PCM signal extraction CLI and stdio worker",
+    "homepage": "https://github.com/Irithell/sonik",
+    "license": "MIT",
+    "depends": [
+        "ffmpeg",
+        "chromaprint"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Irithell/sonik/releases/download/v0.2.3/sonik-windows-amd64.exe#/sonik.exe",
+            "hash": "0ea67c03345ec862fbe049cceb1ffeca853089af3ff65108d999e99b862a093c"
+        }
+    },
+    "bin": "sonik.exe",
+    "checkver": {
+        "github": "https://github.com/Irithell/sonik"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Irithell/sonik/releases/download/v$version/sonik-windows-amd64.exe#/sonik.exe",
+                "hash": {
+                    "url": "https://github.com/Irithell/sonik/releases/download/v$version/checksums.sha256"
+                }
+            }
+        }
+    }
+}
